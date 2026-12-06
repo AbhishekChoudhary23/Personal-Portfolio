@@ -14,7 +14,6 @@ const Grid = styled.div`
 const Certifications = () => (
   <Section
     id="Certifications"
-    index="01"
     title="Certifications"
     description="Industry credentials, each verifiable on Credly."
   >

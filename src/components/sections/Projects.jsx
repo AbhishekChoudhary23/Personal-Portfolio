@@ -76,7 +76,6 @@ const Projects = () => {
   return (
     <Section
       id="Projects"
-      index="04"
       title="Projects"
       description="Production-grade DevOps, GitOps, Cloud Infrastructure, and Full-Stack web engineering projects."
     >

@@ -1,314 +1,223 @@
 import React from "react";
 import styled, { keyframes } from "styled-components";
 import Typewriter from "typewriter-effect";
-import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 import {
-  ArrowOutward,
   DescriptionOutlined,
   GitHub,
   LinkedIn,
+  LocationOnOutlined,
 } from "@mui/icons-material";
 import { Bio } from "../../data";
 import HeroImg from "../../assets/images/Abhishek-hero-960.jpg";
 import HeroImgSmall from "../../assets/images/Abhishek-hero-480.jpg";
-import HeroBgAnimation from "../HeroBgAnimation";
-import StarCanvas from "../canvas/Stars";
+import { glass } from "../common/CardStyles";
 
 const pulse = keyframes`
-  0% { box-shadow: 0 0 0 0 rgba(52, 227, 160, 0.55); }
-  70% { box-shadow: 0 0 0 9px rgba(52, 227, 160, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(52, 227, 160, 0); }
-`;
-
-const spin = keyframes`
-  to { transform: rotate(360deg); }
+  0% { box-shadow: 0 0 0 0 currentColor; }
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
 `;
 
 const HeroRoot = styled.section`
   position: relative;
-  padding: 150px 24px 72px;
+  padding: 104px 24px 64px;
 
-  @media (max-width: 960px) {
-    padding: 120px 16px 48px;
-  }
-`;
-
-const Backdrop = styled.div`
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-
-  /* Soft colour washes behind the content. */
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(110px);
-  }
-
-  &::before {
-    width: 520px;
-    height: 520px;
-    top: -160px;
-    left: -120px;
-    background: ${({ theme }) => theme.primary};
-    opacity: 0.16;
-  }
-
-  &::after {
-    width: 480px;
-    height: 480px;
-    top: 80px;
-    right: -140px;
-    background: ${({ theme }) => theme.secondary};
-    opacity: 0.14;
-  }
-`;
-
-const Orbit = styled.div`
-  position: absolute;
-  top: 50%;
-  right: max(0px, calc(50% - 620px));
-  transform: translateY(-50%);
-  opacity: 0.7;
-
-  @media (max-width: 960px) {
-    display: none;
+  @media (max-width: 768px) {
+    padding: 88px 16px 48px;
   }
 `;
 
 const Inner = styled.div`
-  position: relative;
   max-width: 1120px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+`;
+
+const Banner = styled.div`
+  display: flex;
   align-items: center;
-  gap: 56px;
-
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-radius: ${({ theme }) => theme.radius.pill};
+  ${glass}
+  color: ${({ theme }) => theme.primary};
+  font-weight: 600;
 `;
 
-const Copy = styled.div`
-  @media (max-width: 960px) {
-    order: 2;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-`;
-
-const Badge = styled.div`
+const BannerStatus = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 14px 6px 12px;
-  margin-bottom: 26px;
-  font-size: 13px;
-  color: ${({ theme }) => theme.textMuted};
-  border: 1px solid ${({ theme }) => theme.border};
-  border-radius: ${({ theme }) => theme.radius.pill};
-  background: ${({ theme }) => theme.surface};
+  font-size: 16px;
 `;
 
 const Dot = styled.span`
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: ${({ theme }) => theme.primary};
-  animation: ${pulse} 2.2s infinite;
+  background: currentColor;
+  animation: ${pulse} 2.4s infinite;
 `;
 
-const Title = styled.h1`
+const BannerMeta = styled.span`
+  font-size: 13px;
+  font-weight: 500;
+  color: ${({ theme }) => theme.textMuted};
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+`;
+
+const Name = styled.h1`
   font-family: ${({ theme }) => theme.fonts.display};
-  font-size: clamp(40px, 6.4vw, 72px);
-  line-height: 1.04;
-  font-weight: 700;
+  font-size: clamp(46px, 7.4vw, 92px);
+  line-height: 0.95;
+  font-weight: 800;
   letter-spacing: -0.035em;
   color: ${({ theme }) => theme.text};
-`;
-
-const Greeting = styled.span`
-  display: block;
-  font-size: 0.42em;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: ${({ theme }) => theme.textMuted};
-  margin-bottom: 10px;
-`;
-
-const Name = styled.span`
-  background: ${({ theme }) => theme.gradient};
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 `;
 
 const RoleLine = styled.div`
   display: flex;
   flex-wrap: wrap;
   column-gap: 10px;
-  margin-top: 22px;
-  min-height: 60px;
+  margin-top: 16px;
+  min-height: 28px;
   font-family: ${({ theme }) => theme.fonts.mono};
-  font-size: clamp(15px, 1.9vw, 19px);
-  line-height: 30px;
-  color: ${({ theme }) => theme.textMuted};
+  font-size: 16px;
+  color: ${({ theme }) => theme.textDim};
 
-  @media (max-width: 960px) {
-    justify-content: center;
+  .Typewriter {
+    color: ${({ theme }) => theme.text};
   }
 `;
 
-const Prompt = styled.span`
-  color: ${({ theme }) => theme.textDim};
-`;
-
-const Role = styled.span`
-  color: ${({ theme }) => theme.primary};
-`;
-
-const Description = styled.p`
-  max-width: 600px;
-  margin-top: 10px;
+const Summary = styled.p`
+  max-width: 640px;
+  margin-top: 18px;
   font-size: 17px;
   line-height: 1.7;
   color: ${({ theme }) => theme.textMuted};
-
-  @media (max-width: 960px) {
-    font-size: 15.5px;
-  }
 `;
 
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 30px;
-
-  @media (max-width: 960px) {
-    justify-content: center;
-  }
+  gap: 10px;
+  margin-top: 26px;
 `;
 
-const PrimaryButton = styled.a`
+const Button = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 13px 22px;
+  padding: 11px 18px;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  color: ${({ theme }) => theme.onPrimary};
-  background: ${({ theme }) => theme.gradient};
-  border-radius: ${({ theme }) => theme.radius.pill};
-  box-shadow: 0 10px 30px -10px ${({ theme }) => theme.primaryGlow};
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: ${({ theme }) => theme.radius.md};
+  border: 1px solid
+    ${({ theme, $primary }) => ($primary ? "transparent" : theme.borderStrong)};
+  background: ${({ theme, $primary }) => ($primary ? theme.primary : theme.surface)};
+  backdrop-filter: blur(10px);
+  color: ${({ theme, $primary }) => ($primary ? theme.onPrimary : theme.text)};
+  transition: transform 0.15s ease, border-color 0.15s ease;
 
   svg {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 36px -10px ${({ theme }) => theme.primaryGlow};
+    transform: translateY(-1px);
+    border-color: ${({ theme }) => theme.text};
   }
 `;
 
-const IconButton = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  color: ${({ theme }) => theme.text};
-  border: 1px solid ${({ theme }) => theme.borderStrong};
-  border-radius: ${({ theme }) => theme.radius.pill};
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+/* Pager-rota style card: who is on call right now. */
+const OnCall = styled.aside`
+  ${glass}
+  border-radius: ${({ theme }) => theme.radius.lg};
+  overflow: hidden;
 
-  svg {
-    font-size: 19px;
+  @media (max-width: 860px) {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
   }
-
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-    border-color: ${({ theme }) => theme.primary};
-    background: ${({ theme }) => theme.primarySoft};
-  }
-`;
-
-const Portrait = styled.div`
-  position: relative;
-  width: 100%;
-  max-width: 360px;
-  margin-left: auto;
-  aspect-ratio: 1;
-
-  @media (max-width: 960px) {
-    order: 1;
-    max-width: 240px;
-    margin: 0 auto;
-  }
-`;
-
-const Ring = styled.div`
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    ${({ theme }) => theme.primary},
-    ${({ theme }) => theme.secondary},
-    transparent 55%,
-    ${({ theme }) => theme.primary}
-  );
-  animation: ${spin} 9s linear infinite;
-  filter: drop-shadow(0 0 28px ${({ theme }) => theme.primaryGlow});
 `;
 
 const Photo = styled.img`
-  position: relative;
   display: block;
   width: 100%;
-  height: 100%;
-  border-radius: 50%;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
   object-position: center top;
-  border: 5px solid ${({ theme }) => theme.bg};
 `;
 
-const Stats = styled.dl`
-  position: relative;
-  max-width: 1120px;
-  margin: 64px auto 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border: 1px solid ${({ theme }) => theme.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  background: ${({ theme }) => theme.surface};
-  backdrop-filter: blur(6px);
-  overflow: hidden;
+const OnCallBody = styled.div`
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
 
-  @media (max-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: 44px;
+const OnCallLabel = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: ${({ theme }) => theme.primary};
+
+  ${Dot} {
+    width: 8px;
+    height: 8px;
   }
 `;
 
-const Stat = styled.div`
+const OnCallText = styled.p`
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+  color: ${({ theme }) => theme.textMuted};
+
+  svg {
+    font-size: 17px;
+    margin-top: 2px;
+  }
+`;
+
+const Metrics = styled.dl`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  ${glass}
+  border-radius: ${({ theme }) => theme.radius.lg};
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+`;
+
+const Metric = styled.div`
   display: flex;
   flex-direction: column-reverse;
-  padding: 22px 24px;
+  padding: 16px 20px;
   border-left: 1px solid ${({ theme }) => theme.border};
 
   &:first-child {
@@ -316,7 +225,6 @@ const Stat = styled.div`
   }
 
   @media (max-width: 768px) {
-    padding: 18px;
     &:nth-child(odd) {
       border-left: none;
     }
@@ -326,128 +234,110 @@ const Stat = styled.div`
   }
 `;
 
-const StatValue = styled.dd`
+const MetricValue = styled.dd`
   font-family: ${({ theme }) => theme.fonts.display};
-  font-size: clamp(22px, 3vw, 30px);
+  font-size: 26px;
   font-weight: 600;
-  letter-spacing: -0.02em;
   color: ${({ theme }) => theme.text};
 `;
 
-const StatLabel = styled.dt`
-  margin-top: 2px;
-  font-size: 13.5px;
+const MetricLabel = styled.dt`
+  font-size: 13px;
   color: ${({ theme }) => theme.textMuted};
 `;
 
-const rise = (delay) => ({
-  initial: { opacity: 0, y: 22 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay, ease: [0.21, 0.6, 0.35, 1] },
+const updatedOn = new Date().toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
 });
 
 const Hero = () => (
   <HeroRoot id="About">
-    <Backdrop>
-      <StarCanvas />
-      <Orbit>
-        <HeroBgAnimation />
-      </Orbit>
-    </Backdrop>
-
     <Inner>
-      <Copy>
-        <motion.div {...rise(0)}>
-          <Badge>
-            <Dot />
-            {Bio.availability}
-          </Badge>
-        </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <Banner role="status">
+          <BannerStatus>
+            <Dot aria-hidden="true" />
+            All systems operational
+          </BannerStatus>
+          <BannerMeta>Updated {updatedOn}</BannerMeta>
+        </Banner>
+      </motion.div>
 
-        <motion.div {...rise(0.08)}>
-          <Title>
-            <Greeting>Hi, I am</Greeting>
-            <Name>{Bio.name}</Name>
-          </Title>
+      <Grid>
+        <div>
+          <Name>{Bio.name}</Name>
           <RoleLine>
-            <Prompt aria-hidden="true">$ whoami →</Prompt>
-            <Role>
-              <Typewriter
-                options={{
-                  strings: Bio.roles,
-                  autoStart: true,
-                  loop: true,
-                  delay: 45,
-                  deleteSpeed: 22,
-                }}
-              />
-            </Role>
+            <span aria-hidden="true">role:</span>
+            <Typewriter
+              options={{
+                strings: Bio.roles,
+                autoStart: true,
+                loop: true,
+                delay: 40,
+                deleteSpeed: 20,
+              }}
+            />
           </RoleLine>
-        </motion.div>
-
-        <motion.div {...rise(0.16)}>
-          <Description>{Bio.description}</Description>
-        </motion.div>
-
-        <motion.div {...rise(0.24)}>
+          <Summary>{Bio.description}</Summary>
           <Actions>
-            <PrimaryButton
+            <Button
+              $primary
               href={Bio.resume}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <DescriptionOutlined /> Check Resume <ArrowOutward />
-            </PrimaryButton>
-            <IconButton
-              href={Bio.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+              <DescriptionOutlined /> View resume
+            </Button>
+            <Button href={Bio.github} target="_blank" rel="noopener noreferrer">
               <GitHub /> GitHub
-            </IconButton>
-            <IconButton
+            </Button>
+            <Button
               href={Bio.linkedin}
               target="_blank"
               rel="noopener noreferrer"
             >
               <LinkedIn /> LinkedIn
-            </IconButton>
+            </Button>
           </Actions>
-        </motion.div>
-      </Copy>
+        </div>
 
-      <Portrait>
-        <motion.div
-          style={{ height: "100%" }}
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-        >
-          <Tilt options={{ max: 12, scale: 1 }} style={{ height: "100%" }}>
-            <Ring />
-            <Photo
-              src={HeroImg}
-              srcSet={`${HeroImgSmall} 480w, ${HeroImg} 960w`}
-              sizes="(max-width: 960px) 240px, 360px"
-              width="960"
-              height="960"
-              alt={Bio.name}
-            />
-          </Tilt>
-        </motion.div>
-      </Portrait>
-    </Inner>
+        <OnCall aria-label="Availability">
+          <Photo
+            src={HeroImg}
+            srcSet={`${HeroImgSmall} 480w, ${HeroImg} 960w`}
+            sizes="(max-width: 860px) 120px, 300px"
+            width="960"
+            height="960"
+            alt={Bio.name}
+          />
+          <OnCallBody>
+            <OnCallLabel>
+              <Dot aria-hidden="true" /> On call
+            </OnCallLabel>
+            <OnCallText>{Bio.availability}.</OnCallText>
+            <OnCallText>
+              <LocationOnOutlined aria-hidden="true" />
+              {Bio.location}
+            </OnCallText>
+          </OnCallBody>
+        </OnCall>
+      </Grid>
 
-    <motion.div {...rise(0.32)}>
-      <Stats>
+      <Metrics>
         {Bio.stats.map((stat) => (
-          <Stat key={stat.label}>
-            <StatLabel>{stat.label}</StatLabel>
-            <StatValue>{stat.value}</StatValue>
-          </Stat>
+          <Metric key={stat.label}>
+            <MetricLabel>{stat.label}</MetricLabel>
+            <MetricValue>{stat.value}</MetricValue>
+          </Metric>
         ))}
-      </Stats>
-    </motion.div>
+      </Metrics>
+    </Inner>
   </HeroRoot>
 );
 

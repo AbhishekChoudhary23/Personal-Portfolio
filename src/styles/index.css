@@ -12,9 +12,7 @@ html {
 }
 
 body {
-  background-color: #06080c;
-  color: #e8eef4;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -32,16 +30,11 @@ textarea {
 
 /* Keep anchored sections clear of the floating navbar. */
 [id] {
-  scroll-margin-top: 96px;
-}
-
-::selection {
-  background: rgba(52, 227, 160, 0.3);
-  color: #ffffff;
+  scroll-margin-top: 80px;
 }
 
 :focus-visible {
-  outline: 2px solid #34e3a0;
+  outline: 2px solid;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -67,14 +60,10 @@ textarea {
 }
 
 ::-webkit-scrollbar-track {
-  background: #06080c;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2832;
+  background: rgba(127, 138, 151, 0.45);
   border-radius: 8px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2c3947;
 }

@@ -7,7 +7,6 @@ import { Timeline } from "../common/TimelineCard";
 const Education = () => (
   <Section
     id="Education"
-    index="05"
     title="Education"
     description="My education has been a journey of self-discovery and growth. My educational details are as follows."
   >

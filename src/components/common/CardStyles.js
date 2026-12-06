@@ -1,11 +1,19 @@
 import styled, { css } from "styled-components";
 
+/** Frosted pane: translucent fill, blur of what sits behind, lit top edge. */
+export const glass = css`
+  background: ${({ theme }) => theme.surface};
+  backdrop-filter: blur(${({ theme }) => theme.blur}) saturate(150%);
+  -webkit-backdrop-filter: blur(${({ theme }) => theme.blur}) saturate(150%);
+  border: 1px solid ${({ theme }) => theme.border};
+  box-shadow: inset 0 1px 0 ${({ theme }) => theme.highlight},
+    0 20px 50px -30px rgba(0, 0, 0, 0.45);
+`;
+
 /** Glass surface shared by every card on the page. */
 export const surface = css`
-  background: ${({ theme }) => theme.surface};
-  border: 1px solid ${({ theme }) => theme.border};
+  ${glass}
   border-radius: ${({ theme }) => theme.radius.lg};
-  backdrop-filter: blur(6px);
   transition: border-color 0.25s ease, background 0.25s ease,
     transform 0.25s ease, box-shadow 0.25s ease;
 `;

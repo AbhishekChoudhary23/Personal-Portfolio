@@ -42,7 +42,7 @@ const Category = styled.span`
   font-family: ${({ theme }) => theme.fonts.mono};
   font-size: 11px;
   color: ${({ theme }) => theme.text};
-  background: rgba(6, 8, 12, 0.78);
+  background: ${({ theme }) => theme.bgElevated};
   border: 1px solid ${({ theme }) => theme.borderStrong};
   border-radius: ${({ theme }) => theme.radius.pill};
   backdrop-filter: blur(6px);

@@ -126,7 +126,7 @@ const Field = styled.label`
     font-family: ${({ theme }) => theme.fonts.body};
     font-size: 15px;
     color: ${({ theme }) => theme.text};
-    background: rgba(255, 255, 255, 0.02);
+    background: ${({ theme }) => theme.bg};
     border: 1px solid ${({ theme }) => theme.border};
     border-radius: ${({ theme }) => theme.radius.md};
     outline: none;
@@ -236,7 +236,6 @@ const Contact = () => {
   return (
     <Section
       id="Contact"
-      index="06"
       title="Contact"
       description="Feel free to reach out to me for any questions or opportunities!"
     >

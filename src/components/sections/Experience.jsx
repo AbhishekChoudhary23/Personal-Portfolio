@@ -7,7 +7,6 @@ import { Timeline } from "../common/TimelineCard";
 const Experience = () => (
   <Section
     id="Experience"
-    index="03"
     title="Experience"
     description="My work experience as a DevOps & Software Engineer automating cloud infrastructure and CI/CD pipelines."
   >

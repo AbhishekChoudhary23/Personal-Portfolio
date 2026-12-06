@@ -1,66 +1,60 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import { CloseRounded, GitHub, MenuRounded } from "@mui/icons-material";
+import {
+  CloseRounded,
+  DarkModeOutlined,
+  GitHub,
+  LightModeOutlined,
+  MenuRounded,
+  SearchRounded,
+} from "@mui/icons-material";
 import { Bio, navLinks } from "../../data";
 import useActiveSection from "../../hooks/useActiveSection";
+import { useThemeMode } from "../../styles/ThemeMode";
 import Logo from "../common/Logo";
+import { openCommandPalette } from "./CommandPalette";
 
 const SECTION_IDS = navLinks.map((item) => item.href.slice(1));
-const MOBILE = "900px";
+const MOBILE = "960px";
 
 const Header = styled.header`
   position: fixed;
-  top: 14px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 0 16px;
-  pointer-events: none;
+  background: ${({ theme }) => theme.bg}e6;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid
+    ${({ theme, $scrolled }) => ($scrolled ? theme.border : "transparent")};
+  transition: border-color 0.2s ease;
 `;
 
 const Bar = styled.nav`
-  pointer-events: auto;
   position: relative;
-  max-width: 1120px;
-  height: 60px;
+  max-width: 1168px;
+  height: 64px;
   margin: 0 auto;
-  padding: 0 10px 0 8px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  border: 1px solid
-    ${({ theme, $scrolled }) => ($scrolled ? theme.borderStrong : theme.border)};
-  background: ${({ $scrolled }) =>
-    $scrolled ? "rgba(8, 11, 16, 0.78)" : "rgba(8, 11, 16, 0.45)"};
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: ${({ $scrolled }) =>
-    $scrolled ? "0 12px 40px -18px rgba(0, 0, 0, 0.9)" : "none"};
-  transition: background 0.3s ease, border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  gap: 16px;
+
+  @media (max-width: 768px) {
+    padding: 0 16px;
+  }
 `;
 
 const LogoLink = styled.a`
   display: flex;
   align-items: center;
-  flex-shrink: 0;
-  padding-left: 2px;
+  margin-right: auto;
   text-decoration: none;
-  border-radius: ${({ theme }) => theme.radius.pill};
-
-  /* Mark only once the links need the room; the name returns on mobile. */
-  @media (min-width: 901px) and (max-width: 1080px) {
-    span > span {
-      display: none;
-    }
-  }
 `;
 
 const Links = styled.ul`
   display: flex;
-  align-items: center;
   gap: 2px;
   list-style: none;
 
@@ -71,123 +65,115 @@ const Links = styled.ul`
 
 const NavLink = styled.a`
   display: block;
-  padding: 7px 12px;
+  padding: 6px 10px;
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  border-radius: ${({ theme }) => theme.radius.pill};
+  border-radius: ${({ theme }) => theme.radius.sm};
   color: ${({ theme, $active }) => ($active ? theme.text : theme.textMuted)};
-  background: ${({ theme, $active }) =>
-    $active ? theme.surfaceHover : "transparent"};
-  transition: color 0.2s ease, background 0.2s ease;
+  background: ${({ theme, $active }) => ($active ? theme.surface : "none")};
+  box-shadow: ${({ theme, $active }) =>
+    $active ? `inset 0 0 0 1px ${theme.border}` : "none"};
 
   &:hover {
     color: ${({ theme }) => theme.text};
   }
 `;
 
-const GithubButton = styled.a`
+const Tools = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+`;
+
+const IconButton = styled.button`
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 9px;
+  border: 1px solid ${({ theme }) => theme.border};
+  border-radius: ${({ theme }) => theme.radius.md};
+  background: ${({ theme }) => theme.surface};
+  color: ${({ theme }) => theme.textMuted};
+  font-size: 13px;
   text-decoration: none;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  color: ${({ theme }) => theme.text};
-  border: 1px solid ${({ theme }) => theme.borderStrong};
-  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  cursor: pointer;
 
   svg {
-    font-size: 18px;
+    font-size: 19px;
+  }
+
+  kbd {
+    font-family: ${({ theme }) => theme.fonts.mono};
+    font-size: 12px;
+    white-space: nowrap;
+
+    @media (max-width: 600px) {
+      display: none;
+    }
+  }
+
+  &.wide-only {
+    @media (max-width: 600px) {
+      display: none;
+    }
   }
 
   &:hover {
-    border-color: ${({ theme }) => theme.primary};
-    color: ${({ theme }) => theme.primary};
-    background: ${({ theme }) => theme.primarySoft};
+    color: ${({ theme }) => theme.text};
+    border-color: ${({ theme }) => theme.borderStrong};
   }
 `;
 
-const DesktopOnly = styled.div`
-  @media (max-width: ${MOBILE}) {
-    display: none;
-  }
-`;
-
-const MenuButton = styled.button`
+const MenuButton = styled(IconButton)`
   display: none;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid ${({ theme }) => theme.border};
-  background: transparent;
-  color: ${({ theme }) => theme.text};
-  cursor: pointer;
-
   @media (max-width: ${MOBILE}) {
     display: inline-flex;
   }
 `;
 
-const MobileMenu = styled.div`
-  display: none;
-
-  @media (max-width: ${MOBILE}) {
-    display: block;
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    right: 0;
-    padding: 14px;
-    border-radius: ${({ theme }) => theme.radius.lg};
-    border: 1px solid ${({ theme }) => theme.borderStrong};
-    background: #0b0f15;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
-    transform-origin: top;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-    opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
-    visibility: ${({ $isOpen }) => ($isOpen ? "visible" : "hidden")};
-    transform: ${({ $isOpen }) =>
-      $isOpen ? "translateY(0) scale(1)" : "translateY(-8px) scale(0.98)"};
-  }
-`;
-
-const MobileLinks = styled.ul`
+const MobileMenu = styled.ul`
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 12px;
+  padding: 8px 16px 16px;
+  background: ${({ theme }) => theme.bg};
+  border-bottom: 1px solid ${({ theme }) => theme.border};
+  display: ${({ $isOpen }) => ($isOpen ? "block" : "none")};
 
   a {
-    padding: 11px 14px;
+    padding: 11px 10px;
     font-size: 16px;
-    border-radius: ${({ theme }) => theme.radius.md};
+  }
+
+  @media (min-width: 961px) {
+    display: none;
   }
 `;
+
+const isMac =
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const activeId = useActiveSection(SECTION_IDS);
+  const { mode, toggle } = useThemeMode();
 
   const closeMenu = () => setIsOpen(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on Escape.
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKeyDown = (e) => e.key === "Escape" && setIsOpen(false);
@@ -212,41 +198,55 @@ const Navbar = () => {
       );
     });
 
-  const githubButton = (
-    <GithubButton
-      href={Bio.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={closeMenu}
-    >
-      <GitHub /> Github Profile
-    </GithubButton>
-  );
-
   return (
-    <Header>
-      <Bar $scrolled={scrolled || isOpen} aria-label="Primary">
+    <Header $scrolled={scrolled || isOpen}>
+      <Bar aria-label="Primary">
         <LogoLink href="#About" aria-label="Back to top" onClick={closeMenu}>
-          <Logo size={42} wordmark />
+          <Logo size={34} wordmark />
         </LogoLink>
 
         <Links>{renderLinks()}</Links>
 
-        <DesktopOnly>{githubButton}</DesktopOnly>
+        <Tools>
+          <IconButton
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="Open command palette"
+            title="Search and commands"
+          >
+            <SearchRounded />
+            <kbd>{isMac ? "⌘K" : "Ctrl K"}</kbd>
+          </IconButton>
+          <IconButton
+            type="button"
+            onClick={toggle}
+            aria-label={`Switch to ${mode === "dark" ? "light" : "dark"} theme`}
+            title="Toggle theme"
+          >
+            {mode === "dark" ? <LightModeOutlined /> : <DarkModeOutlined />}
+          </IconButton>
+          <IconButton
+            as="a"
+            className="wide-only"
+            href={Bio.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            title="GitHub profile"
+          >
+            <GitHub />
+          </IconButton>
+          <MenuButton
+            type="button"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((prev) => !prev)}
+          >
+            {isOpen ? <CloseRounded /> : <MenuRounded />}
+          </MenuButton>
+        </Tools>
 
-        <MenuButton
-          type="button"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen((prev) => !prev)}
-        >
-          {isOpen ? <CloseRounded /> : <MenuRounded />}
-        </MenuButton>
-
-        <MobileMenu $isOpen={isOpen} aria-hidden={!isOpen}>
-          <MobileLinks>{renderLinks(closeMenu)}</MobileLinks>
-          {githubButton}
-        </MobileMenu>
+        <MobileMenu $isOpen={isOpen}>{renderLinks(closeMenu)}</MobileMenu>
       </Bar>
     </Header>
   );

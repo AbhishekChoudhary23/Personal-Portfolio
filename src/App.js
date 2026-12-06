@@ -1,11 +1,13 @@
-import styled, { ThemeProvider } from "styled-components";
+import styled from "styled-components";
 import { MotionConfig } from "framer-motion";
-import { darkTheme } from "./styles/theme";
+import { ThemeModeProvider } from "./styles/ThemeMode";
+import CommandPalette from "./components/layout/CommandPalette";
 import CursorField from "./components/canvas/CursorField";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
 import Operations from "./components/sections/Operations";
+import Playground from "./components/sections/Playground";
 import Skills from "./components/sections/Skills";
 import Experience from "./components/sections/Experience";
 import Education from "./components/sections/Education";
@@ -21,30 +23,27 @@ const Page = styled.div`
   color: ${({ theme }) => theme.text};
   font-family: ${({ theme }) => theme.fonts.body};
 
-  /* Fine grid that fades out down the page. */
+  /* Fixed colour pools behind the glass; panels blur whatever sits under them. */
   &::before {
     content: "";
-    position: absolute;
+    position: fixed;
     inset: 0;
-    height: 1400px;
     pointer-events: none;
-    background-image: linear-gradient(
-        ${({ theme }) => theme.border} 1px,
-        transparent 1px
+    background: radial-gradient(
+        38vw 38vw at 12% 18%,
+        ${({ theme }) => theme.pools[0]},
+        transparent 70%
       ),
-      linear-gradient(
-        90deg,
-        ${({ theme }) => theme.border} 1px,
-        transparent 1px
+      radial-gradient(
+        42vw 42vw at 88% 30%,
+        ${({ theme }) => theme.pools[1]},
+        transparent 70%
+      ),
+      radial-gradient(
+        36vw 36vw at 55% 92%,
+        ${({ theme }) => theme.pools[2]},
+        transparent 70%
       );
-    background-size: 56px 56px;
-    opacity: 0.45;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 75%);
-    -webkit-mask-image: radial-gradient(
-      ellipse 80% 60% at 50% 0%,
-      #000 0%,
-      transparent 75%
-    );
   }
 `;
 
@@ -55,13 +54,15 @@ const Main = styled.main`
 
 function App() {
   return (
-    <ThemeProvider theme={darkTheme}>
+    <ThemeModeProvider>
       <MotionConfig reducedMotion="user">
         <Page>
           <CursorField />
           <Navbar />
+          <CommandPalette />
           <Main>
             <Hero />
+            <Playground />
             <Operations />
             <Certifications />
             <Skills />
@@ -73,7 +74,7 @@ function App() {
           <Footer />
         </Page>
       </MotionConfig>
-    </ThemeProvider>
+    </ThemeModeProvider>
   );
 }
 
