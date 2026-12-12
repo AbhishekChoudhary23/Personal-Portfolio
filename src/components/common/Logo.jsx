@@ -1,6 +1,12 @@
 import React, { useId } from "react";
 import styled, { keyframes } from "styled-components";
 
+/* Prism brand colours; fixed so the mark looks the same in both themes. */
+const INK = "#1b1636";
+const VIOLET = "#a797ff";
+const CYAN = "#4fd8f5";
+const CORAL = "#ff8a5c";
+
 const trace = keyframes`
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
@@ -77,11 +83,11 @@ const Logo = ({ size = 40, tile = true, wordmark = false, className }) => {
             y2="14"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#38bdf8" />
-            <stop offset="1" stopColor="#34e3a0" />
+            <stop stopColor={VIOLET} />
+            <stop offset="1" stopColor={CYAN} />
           </linearGradient>
         </defs>
-        {tile && <rect width="64" height="64" rx="14" fill="#0b0f15" />}
+        {tile && <rect width="64" height="64" rx="14" fill={INK} />}
         <g
           fill="none"
           stroke={`url(#${gradientId})`}
@@ -99,7 +105,7 @@ const Logo = ({ size = 40, tile = true, wordmark = false, className }) => {
             d="M19 37h5.5L31 20l6.5 25L41 37h6"
           />
         </g>
-        <circle className="status" cx="55" cy="37" r="3.2" fill="#34e3a0" />
+        <circle className="status" cx="55" cy="37" r="3.2" fill={CORAL} />
       </Mark>
       {wordmark && (
         <Wordmark>

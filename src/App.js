@@ -18,7 +18,7 @@ import Contact from "./components/sections/Contact";
 const Page = styled.div`
   position: relative;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: hidden would break position: sticky */
   background-color: ${({ theme }) => theme.bg};
   color: ${({ theme }) => theme.text};
   font-family: ${({ theme }) => theme.fonts.body};
@@ -44,6 +44,17 @@ const Page = styled.div`
         ${({ theme }) => theme.pools[2]},
         transparent 70%
       );
+  }
+
+  /* Fine film grain over the colour pools so the glass has something to catch. */
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: ${({ theme }) => (theme.mode === "dark" ? 0.07 : 0.1)};
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 `;
 

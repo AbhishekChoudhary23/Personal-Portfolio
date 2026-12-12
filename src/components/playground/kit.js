@@ -60,7 +60,7 @@ export const Btn = styled.button`
       $tone === "primary" ? "transparent" : theme.borderStrong};
   background: ${({ theme, $tone }) =>
     $tone === "primary"
-      ? theme.primary
+      ? theme.gradient
       : $tone === "danger"
         ? `${theme.danger}22`
         : theme.surface};
@@ -108,8 +108,8 @@ const LogBox = styled.ol`
 `;
 
 const toneColor = {
-  ok: "#2ad4b5",
-  info: "#8fb2ff",
+  ok: "#6fdcf2",
+  info: "#b2a6ff",
   warn: "#ffb070",
   bad: "#ff8593",
 };
@@ -200,7 +200,7 @@ export const PodChip = styled(motion.li)`
     background: currentColor;
     color: ${({ theme, $status }) =>
       $status === "Running"
-        ? theme.primary
+        ? theme.ok
         : $status === "Failed"
           ? theme.danger
           : theme.warn};

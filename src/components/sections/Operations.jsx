@@ -79,6 +79,12 @@ const Name = styled.h3`
   color: ${({ theme }) => theme.text};
 `;
 
+const Hint = styled.p`
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: ${({ theme }) => theme.secondary};
+`;
+
 const Detail = styled.figcaption`
   margin-top: 6px;
   font-size: 14.5px;
@@ -92,28 +98,24 @@ const items = [
     label: "3D model of a server rack with blinking status lights",
     detail:
       "AWS across 10+ accounts, provisioned with Terraform and CloudFormation. Remote state and drift detection cut provisioning time by 50%.",
+    hint: "Click a server to slide it out of the rack.",
     model: <ServerRack />,
-    spin: 0.3,
-    tilt: 0.12,
-    swing: 0.55,
   },
   {
     name: "Kubernetes and GitOps",
     label: "3D model of a cluster: pods orbiting a control plane",
     detail:
       "EKS workloads synced from Git by ArgoCD, App-of-Apps. No manual kubectl, no configuration drift.",
+    hint: "Click a pod to crash it. The control plane brings it back.",
     model: <Cluster />,
-    spin: 0.12,
-    tilt: 0.1,
   },
   {
     name: "CI/CD pipelines",
     label: "3D model of a delivery loop with builds moving around it",
     detail:
       "Release workflows moved to AWS CodePipeline and GitHub Actions. Deployments run 30% faster.",
+    hint: "Click the loop to start a build. Click a build to fail it.",
     model: <Pipeline />,
-    spin: 0.18,
-    tilt: 0.05,
   },
 ];
 
@@ -123,16 +125,14 @@ const Operations = () => (
       <Reveal>
         <Title id="operations-title">What I keep running</Title>
         <Lead>
-          Three parts of the job, modelled. Move your pointer over one to turn
-          it.
+          Three parts of the job, modelled. Drag any of them to turn it around.
         </Lead>
       </Reveal>
       <Grid>
-        {items.map(({ name, label, detail, model, spin, tilt, swing }) => (
+        {items.map(({ name, label, detail, hint, model }) => (
           <Item key={name}>
-            <ModelStage label={label} spin={spin} tilt={tilt} swing={swing}>
-              {model}
-            </ModelStage>
+            <ModelStage label={label}>{model}</ModelStage>
+            <Hint>{hint}</Hint>
             <Name>{name}</Name>
             <Detail>{detail}</Detail>
           </Item>

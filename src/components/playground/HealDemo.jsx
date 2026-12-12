@@ -104,7 +104,7 @@ const Meter = styled.span`
     display: block;
     height: 100%;
     width: ${({ $value }) => $value}%;
-    background: ${({ theme, $value }) => ($value > 80 ? theme.danger : theme.primary)};
+    background: ${({ theme, $value }) => ($value > 80 ? theme.danger : theme.ok)};
     transition: width 0.4s ease, background 0.4s ease;
   }
 `;

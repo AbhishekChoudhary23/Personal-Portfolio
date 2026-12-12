@@ -12,37 +12,44 @@ import { Bio, navLinks } from "../../data";
 import useActiveSection from "../../hooks/useActiveSection";
 import { useThemeMode } from "../../styles/ThemeMode";
 import Logo from "../common/Logo";
+import { glass } from "../common/CardStyles";
 import { openCommandPalette } from "./CommandPalette";
 
 const SECTION_IDS = navLinks.map((item) => item.href.slice(1));
 const MOBILE = "960px";
 
+/* Floating glass pill; it tightens up once the page scrolls. */
 const Header = styled.header`
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: ${({ $scrolled }) => ($scrolled ? "10px" : "16px")};
+  left: 16px;
+  right: 16px;
   z-index: 100;
-  background: ${({ theme }) => theme.bg}e6;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid
-    ${({ theme, $scrolled }) => ($scrolled ? theme.border : "transparent")};
-  transition: border-color 0.2s ease;
+  transition: top 0.25s ease;
+
+  @media (max-width: 768px) {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
 `;
 
 const Bar = styled.nav`
+  ${glass}
   position: relative;
   max-width: 1168px;
-  height: 64px;
+  height: 60px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 10px 0 18px;
   display: flex;
   align-items: center;
   gap: 16px;
+  border-radius: ${({ theme }) => theme.radius.pill};
+  background: ${({ theme, $scrolled }) =>
+    $scrolled ? theme.surfaceHover : theme.surface};
 
   @media (max-width: 768px) {
-    padding: 0 16px;
+    padding: 0 8px 0 12px;
   }
 `;
 
@@ -69,7 +76,7 @@ const NavLink = styled.a`
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  border-radius: ${({ theme }) => theme.radius.sm};
+  border-radius: ${({ theme }) => theme.radius.pill};
   color: ${({ theme, $active }) => ($active ? theme.text : theme.textMuted)};
   background: ${({ theme, $active }) => ($active ? theme.surface : "none")};
   box-shadow: ${({ theme, $active }) =>
@@ -95,7 +102,7 @@ const IconButton = styled.button`
   min-width: 36px;
   padding: 0 9px;
   border: 1px solid ${({ theme }) => theme.border};
-  border-radius: ${({ theme }) => theme.radius.md};
+  border-radius: ${({ theme }) => theme.radius.pill};
   background: ${({ theme }) => theme.surface};
   color: ${({ theme }) => theme.textMuted};
   font-size: 13px;
@@ -137,13 +144,16 @@ const MenuButton = styled(IconButton)`
 
 const MobileMenu = styled.ul`
   position: absolute;
-  top: 64px;
+  top: 68px;
   left: 0;
   right: 0;
   list-style: none;
-  padding: 8px 16px 16px;
-  background: ${({ theme }) => theme.bg};
-  border-bottom: 1px solid ${({ theme }) => theme.border};
+  padding: 8px;
+  border-radius: ${({ theme }) => theme.radius.lg};
+  /* Solid: a backdrop-filter nested in the glass bar cannot blur the page. */
+  background: ${({ theme }) => theme.surfaceSolid};
+  border: 1px solid ${({ theme }) => theme.border};
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.5);
   display: ${({ $isOpen }) => ($isOpen ? "block" : "none")};
 
   a {
@@ -200,7 +210,7 @@ const Navbar = () => {
 
   return (
     <Header $scrolled={scrolled || isOpen}>
-      <Bar aria-label="Primary">
+      <Bar aria-label="Primary" $scrolled={scrolled || isOpen}>
         <LogoLink href="#About" aria-label="Back to top" onClick={closeMenu}>
           <Logo size={34} wordmark />
         </LogoLink>

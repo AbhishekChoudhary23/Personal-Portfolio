@@ -21,10 +21,10 @@ const pulse = keyframes`
 
 const HeroRoot = styled.section`
   position: relative;
-  padding: 104px 24px 64px;
+  padding: 124px 24px 64px;
 
   @media (max-width: 768px) {
-    padding: 88px 16px 48px;
+    padding: 96px 16px 48px;
   }
 `;
 
@@ -45,7 +45,7 @@ const Banner = styled.div`
   padding: 12px 20px;
   border-radius: ${({ theme }) => theme.radius.pill};
   ${glass}
-  color: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.ok};
   font-weight: 600;
 `;
 
@@ -89,6 +89,16 @@ const Name = styled.h1`
   font-weight: 800;
   letter-spacing: -0.035em;
   color: ${({ theme }) => theme.text};
+  background: linear-gradient(
+    100deg,
+    ${({ theme }) => theme.text} 35%,
+    ${({ theme }) => theme.primary} 75%,
+    ${({ theme }) => theme.secondary}
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.06em;
 `;
 
 const RoleLine = styled.div`
@@ -132,7 +142,7 @@ const Button = styled.a`
   border-radius: ${({ theme }) => theme.radius.md};
   border: 1px solid
     ${({ theme, $primary }) => ($primary ? "transparent" : theme.borderStrong)};
-  background: ${({ theme, $primary }) => ($primary ? theme.primary : theme.surface)};
+  background: ${({ theme, $primary }) => ($primary ? theme.gradient : theme.surface)};
   backdrop-filter: blur(10px);
   color: ${({ theme, $primary }) => ($primary ? theme.onPrimary : theme.text)};
   transition: transform 0.15s ease, border-color 0.15s ease;
@@ -182,7 +192,7 @@ const OnCallLabel = styled.span`
   gap: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.ok};
 
   ${Dot} {
     width: 8px;
