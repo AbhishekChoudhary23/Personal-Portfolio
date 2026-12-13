@@ -1,3 +1,5 @@
+import gitopsDiagram from "../assets/images/gitops-eks-architecture.png";
+
 export const projects = [
   {
     id: 4,
@@ -5,8 +7,7 @@ export const projects = [
     date: "2026",
     description:
       "Provisioned VPC, IAM and ECR with Terraform and EKS clusters with CloudFormation, keeping dev and prod environments in parity. Deployed multi-service workloads with ArgoCD (App-of-Apps), syncing manifests from Git with no manual kubectl and no configuration drift. Built CI that builds Docker images, pushes them to ECR and updates manifest tags automatically (GitHub Actions for dev, Jenkins for gated production builds). Routed traffic through AWS Load Balancer Controller, ACM (TLS) and Route 53, and tracked pod health, request rates and ALB latency against SLOs in Prometheus and Grafana.",
-    image:
-      "https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain-wordmark.svg",
+    image: gitopsDiagram,
     tags: [
       "AWS EKS",
       "Kubernetes (K8s)",
@@ -24,23 +25,24 @@ export const projects = [
   },
   {
     id: 3,
-    title: "GitHub Actions Hands-on",
-    date: "June 2026",
+    title: "AWS EKS SRE Platform",
+    date: "Dec 2026",
     description:
-      "A demonstration of a Node.js application featuring Docker containerization and an automated CI/CD pipeline via GitHub Actions publishing container images to GitHub Container Registry (GHCR).",
+      "A production-style platform on AWS, built and torn down with one command each. Runs an incident-tracking API (FastAPI, PostgreSQL) on Amazon EKS, with all 50 AWS resources in Terraform. Helm releases run database migrations as a pre-upgrade hook, Fluent Bit ships JSON logs to Amazon OpenSearch through an IRSA role, and Ansible manages a private ops host over AWS Systems Manager with no SSH key or public IP. Load and pod-kill tests verified HPA scaling from 2 to 4 pods.",
     image:
-      "https://miro.medium.com/v2/resize:fit:711/1*PySU6ZmvjB_SAl4-vMp3Sw.png",
+      "https://raw.githubusercontent.com/AbhishekChoudhary23/aws-eks-sre-platform/master/docs/screenshots/00-architecture.png",
     tags: [
-      "HTML",
-      "Node JS",
-      "Docker",
-      "GHCR",
-      "GitHub Actions",
-      "CI/CD Pipeline",
+      "AWS EKS",
+      "Terraform",
+      "Helm",
+      "Ansible",
+      "RDS PostgreSQL",
+      "OpenSearch",
+      "Fluent Bit",
+      "FastAPI",
     ],
     category: "DevOps",
-    github: "https://github.com/AbhishekChoudhary23/Demo-github-actions.git",
-    webapp: "https://webrtc-videochat.netlify.app/",
+    github: "https://github.com/AbhishekChoudhary23/aws-eks-sre-platform",
   },
   {
     id: 2,
