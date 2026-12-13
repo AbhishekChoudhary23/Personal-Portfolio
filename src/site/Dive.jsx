@@ -702,7 +702,7 @@ const placeScene = (j, t, rig) => {
 };
 
 // Self-check (development only): finishing a zoom must leave the next scene exactly full screen.
-if (process.env.NODE_ENV !== "production") {
+if (import.meta.env.DEV) {
   [buildRig(1440, 900), buildRig(390, 844)].forEach((rig) => {
     rig.steps.forEach((_, k) => {
       const { a, off } = placeScene(k + 1, k + 1 - 1e-9, rig);

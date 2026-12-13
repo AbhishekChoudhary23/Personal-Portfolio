@@ -208,9 +208,9 @@ const Foot = styled.footer`
 `;
 
 const EMAILJS = {
-  publicKey: process.env.REACT_APP_EMAILJS_PUBLIC_KEY,
-  serviceId: process.env.REACT_APP_EMAILJS_SERVICE_ID,
-  templateId: process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY,
+  serviceId: import.meta.env.REACT_APP_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID,
 };
 const isEmailJsConfigured = Object.values(EMAILJS).every(Boolean);
 

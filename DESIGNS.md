@@ -81,6 +81,8 @@ git push origin master
 
 `git restore` makes every tracked file match the tag, including deleting files that the tag does not have. This file and the README are kept. `.env` is not tracked, so it stays, and every design reads the same EmailJS variables. To go back, run `git revert` on that commit and push.
 
+v6 builds with Vite. v1 to v5 build with Create React App (`react-scripts`), which is deprecated: putting one of them live brings back its `npm audit` warnings and its public source maps.
+
 ## Adding the next design
 
 Build it on its own branch, merge it to `master`, then tag it with a description and add a row above:
