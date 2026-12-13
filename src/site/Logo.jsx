@@ -1,11 +1,11 @@
 import React, { useId } from "react";
 import styled, { keyframes } from "styled-components";
 
-/* Prism brand colours; fixed so the mark looks the same in both themes. */
-const INK = "#1b1636";
-const VIOLET = "#a797ff";
+/* Brand colours; fixed so the mark looks the same in both themes. */
+const INK = "#0e1420";
+const VIOLET = "#7d9bff";
 const CYAN = "#4fd8f5";
-const CORAL = "#ff8a5c";
+const CORAL = "#ff6a3d";
 
 const trace = keyframes`
   from { stroke-dashoffset: 1; }
@@ -51,7 +51,7 @@ const Wordmark = styled.span`
   white-space: nowrap;
 
   span {
-    color: ${({ theme }) => theme.textMuted};
+    color: ${({ theme }) => theme.muted};
     font-weight: 500;
   }
 `;
